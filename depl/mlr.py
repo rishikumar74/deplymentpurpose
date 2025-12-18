@@ -22,6 +22,8 @@ def load_css(file):
     else:
         st.warning("⚠️ style.css not found. Running without custom CSS.")
 
+load_css("style.css")
+
 # Title
 st.markdown("""
 <div>
@@ -107,5 +109,6 @@ st.markdown(
 )
 
 st.markdown('</div>', unsafe_allow_html=True)
+
 
 
