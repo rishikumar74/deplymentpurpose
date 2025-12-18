@@ -7,16 +7,20 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import pandas as pd
 from sklearn.model_selection import train_test_split
-
+import os
 # Page config
 st.set_page_config("Multiple Linear Regression", layout="centered")
 
 # Load CSS
-def load_css(file):
-    with open(file) as f:
-        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
-load_css("style.css")
+
+def load_css(file):
+    css_path = os.path.join(os.path.dirname(__file__), file)
+    if os.path.exists(css_path):
+        with open(css_path) as f:
+            st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
+    else:
+        st.warning("⚠️ style.css not found. Running without custom CSS.")
 
 # Title
 st.markdown("""
@@ -103,4 +107,5 @@ st.markdown(
 )
 
 st.markdown('</div>', unsafe_allow_html=True)
+
 
